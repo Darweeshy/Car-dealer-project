@@ -1,0 +1,85 @@
+version: '3.9'
+
+services:
+  eureka-service:
+    build:
+      context: ./eureka-service
+    image: car-dealer/eureka-service:latest
+    container_name: eureka-service
+    ports:
+      - "8761:8761"
+    restart: unless-stopped
+
+  inventory-db:
+    image: postgres:15
+    container_name: inventory-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: inventory_db
+    volumes:
+      - inventory_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  payment-db:
+    image: postgres:15
+    container_name: payment-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: payment_db
+    volumes:
+      - payment_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  inventory-service:
+    build:
+      context: ./inventory-service
+    image: car-dealer/inventory-service:latest
+    container_name: inventory-service
+    depends_on:
+      - eureka-service
+      - inventory-db
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://inventory-db:5432/inventory_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-service:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: inventory-service
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+  payment-service:
+    build:
+      context: ./payment-service
+    image: car-dealer/payment-service:latest
+    container_name: payment-service
+    depends_on:
+      - eureka-service
+      - payment-db
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://payment-db:5432/payment_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123
+      EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka-service:8761/eureka/
+      EUREKA_INSTANCE_HOSTNAME: payment-service
+    ports:
+      - "8082:8082"
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    restart: unless-stopped
+
+volumes:
+  inventory_db_data:
+  payment_db_data:

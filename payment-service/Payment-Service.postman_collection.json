@@ -1,0 +1,397 @@
+{
+	"info": {
+		"_postman_id": "payment-service-collection",
+		"name": "Payment Service - Multi-Tenant",
+		"description": "Complete collection for testing the Payment Service with multi-tenancy, JWT authentication, and idempotency support",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Payment Transactions",
+			"item": [
+				{
+					"name": "Initiate Payment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"{{dealer_id}}\",\n    \"amount\": 1000.00,\n    \"method\": \"UPI\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payment/initiate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "initiate"]
+						},
+						"description": "Initiates a payment transaction. The payment status will be PENDING initially and automatically transition to SUCCESS after ~5 seconds.\n\n**Payment Methods:** UPI, CARD, NET_BANKING\n\n**Note:** The payment service validates the dealer exists via the Inventory Service before creating the transaction."
+					},
+					"response": []
+				},
+				{
+					"name": "Initiate Payment with Idempotency Key",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "{{$randomUUID}}",
+								"type": "text",
+								"description": "Unique key for idempotency. Reusing the same key will return the original transaction."
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"{{dealer_id}}\",\n    \"amount\": 2000.00,\n    \"method\": \"CARD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payment/initiate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "initiate"]
+						},
+						"description": "Initiates a payment with an idempotency key. If the same Idempotency-Key is used again, the original transaction will be returned instead of creating a new one."
+					},
+					"response": []
+				},
+				{
+					"name": "Initiate Payment - UPI",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"{{dealer_id}}\",\n    \"amount\": 1500.00,\n    \"method\": \"UPI\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payment/initiate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "initiate"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Initiate Payment - CARD",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"{{dealer_id}}\",\n    \"amount\": 3000.00,\n    \"method\": \"CARD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payment/initiate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "initiate"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Initiate Payment - NET_BANKING",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"{{dealer_id}}\",\n    \"amount\": 5000.00,\n    \"method\": \"NET_BANKING\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payment/initiate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "initiate"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Transaction Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payment/{{transaction_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "{{transaction_id}}"]
+						},
+						"description": "Retrieves the status of a payment transaction by ID. Status can be PENDING, SUCCESS, or FAILED.\n\n**Note:** Transactions automatically transition from PENDING to SUCCESS after ~5 seconds."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Test Scenarios",
+			"item": [
+				{
+					"name": "Test - Missing X-Tenant-Id Header",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"{{dealer_id}}\",\n    \"amount\": 1000.00,\n    \"method\": \"UPI\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payment/initiate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "initiate"]
+						},
+						"description": "Should return 400 Bad Request - Missing X-Tenant-Id header"
+					},
+					"response": []
+				},
+				{
+					"name": "Test - Cross-Tenant Access",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "tenant-2",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payment/{{transaction_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "{{transaction_id}}"]
+						},
+						"description": "Should return 404 if transaction belongs to a different tenant"
+					},
+					"response": []
+				},
+				{
+					"name": "Test - Idempotency (Replay Same Key)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Idempotency-Key",
+								"value": "test-idempotency-key-123",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"{{dealer_id}}\",\n    \"amount\": 1000.00,\n    \"method\": \"UPI\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payment/initiate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "initiate"]
+						},
+						"description": "Run this request twice with the same Idempotency-Key. The second request should return the same transaction ID as the first."
+					},
+					"response": []
+				},
+				{
+					"name": "Test - Invalid Dealer ID",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"00000000-0000-0000-0000-000000000000\",\n    \"amount\": 1000.00,\n    \"method\": \"UPI\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payment/initiate",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "initiate"]
+						},
+						"description": "Should return 404 - Dealer not found. The payment service validates dealer existence via Inventory Service."
+					},
+					"response": []
+				},
+				{
+					"name": "Test - Unauthorized (No JWT)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payment/{{transaction_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "{{transaction_id}}"]
+						},
+						"description": "Should return 401 Unauthorized"
+					},
+					"response": []
+				},
+				{
+					"name": "Test - Status Transition (PENDING to SUCCESS)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/payment/{{transaction_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "payment", "{{transaction_id}}"]
+						},
+						"description": "1. First, initiate a payment using 'Initiate Payment' request\n2. Immediately check status - should be PENDING\n3. Wait 6 seconds\n4. Check status again - should be SUCCESS\n\nThis demonstrates the async payment completion mechanism."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8082"
+		}
+	]
+}
+

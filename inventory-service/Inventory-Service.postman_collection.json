@@ -1,0 +1,591 @@
+{
+	"info": {
+		"_postman_id": "inventory-service-collection",
+		"name": "Inventory Service - Multi-Tenant",
+		"description": "Complete collection for testing the Inventory Service with multi-tenancy and JWT authentication",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Dealers",
+			"item": [
+				{
+					"name": "Create Dealer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"ABC Motors\",\n    \"email\": \"contact@abcmotors.com\",\n    \"subscriptionType\": \"PREMIUM\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/dealers",
+							"host": ["{{base_url}}"],
+							"path": ["dealers"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Dealer by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/dealers/{{dealer_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["dealers", "{{dealer_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Dealers",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/dealers?page=0&size=10&sortBy=name&sortDir=asc",
+							"host": ["{{base_url}}"],
+							"path": ["dealers"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sortBy",
+									"value": "name"
+								},
+								{
+									"key": "sortDir",
+									"value": "asc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Dealer",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"ABC Motors Updated\",\n    \"email\": \"newemail@abcmotors.com\",\n    \"subscriptionType\": \"BASIC\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/dealers/{{dealer_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["dealers", "{{dealer_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Dealer",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/dealers/{{dealer_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["dealers", "{{dealer_id}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Vehicles",
+			"item": [
+				{
+					"name": "Create Vehicle",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"{{dealer_id}}\",\n    \"model\": \"Toyota Camry\",\n    \"price\": 25000.00,\n    \"status\": \"AVAILABLE\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/vehicles",
+							"host": ["{{base_url}}"],
+							"path": ["vehicles"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Vehicle by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["vehicles", "{{vehicle_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Vehicles - All",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/vehicles?page=0&size=10&sortBy=model&sortDir=asc",
+							"host": ["{{base_url}}"],
+							"path": ["vehicles"],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								},
+								{
+									"key": "sortBy",
+									"value": "model"
+								},
+								{
+									"key": "sortDir",
+									"value": "asc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Vehicles - Filter by Model",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/vehicles?model=Toyota&page=0&size=10",
+							"host": ["{{base_url}}"],
+							"path": ["vehicles"],
+							"query": [
+								{
+									"key": "model",
+									"value": "Toyota"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Vehicles - Filter by Status",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/vehicles?status=AVAILABLE&page=0&size=10",
+							"host": ["{{base_url}}"],
+							"path": ["vehicles"],
+							"query": [
+								{
+									"key": "status",
+									"value": "AVAILABLE"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Vehicles - Filter by Price Range",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/vehicles?priceMin=10000&priceMax=50000&page=0&size=10",
+							"host": ["{{base_url}}"],
+							"path": ["vehicles"],
+							"query": [
+								{
+									"key": "priceMin",
+									"value": "10000"
+								},
+								{
+									"key": "priceMax",
+									"value": "50000"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Vehicles - Filter by Subscription (PREMIUM)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/vehicles?subscription=PREMIUM&page=0&size=10",
+							"host": ["{{base_url}}"],
+							"path": ["vehicles"],
+							"query": [
+								{
+									"key": "subscription",
+									"value": "PREMIUM"
+								},
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Vehicle",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"dealerId\": \"{{dealer_id}}\",\n    \"model\": \"Toyota Camry 2024\",\n    \"price\": 28000.00,\n    \"status\": \"SOLD\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["vehicles", "{{vehicle_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Vehicle",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/vehicles/{{vehicle_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["vehicles", "{{vehicle_id}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Get Dealer Counts by Subscription",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/admin/dealers/countBySubscription",
+							"host": ["{{base_url}}"],
+							"path": ["admin", "dealers", "countBySubscription"]
+						},
+						"description": "Requires ROLE_GLOBAL_ADMIN. Returns overall counts across all tenants."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Test Scenarios",
+			"item": [
+				{
+					"name": "Test - Missing Tenant Header",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/dealers",
+							"host": ["{{base_url}}"],
+							"path": ["dealers"]
+						},
+						"description": "Should return 400 Bad Request - Missing X-Tenant-Id header"
+					},
+					"response": []
+				},
+				{
+					"name": "Test - Cross Tenant Access",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "tenant-2",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/dealers/{{dealer_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["dealers", "{{dealer_id}}"]
+						},
+						"description": "Should return 404 if dealer belongs to different tenant"
+					},
+					"response": []
+				},
+				{
+					"name": "Test - Unauthorized (No JWT)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Tenant-Id",
+								"value": "{{tenant_id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/dealers",
+							"host": ["{{base_url}}"],
+							"path": ["dealers"]
+						},
+						"description": "Should return 401 Unauthorized"
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8081"
+		}
+	]
+}
+
+
